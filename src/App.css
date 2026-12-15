@@ -551,3 +551,132 @@ footer {
   margin-bottom: 0;
   line-height: 1.7;
 }
+
+/* After-enquiry callout inside service cards */
+.service-card .after-enquiry {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e3eaf1;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #334e68;
+}
+
+.service-card .after-enquiry strong {
+  color: var(--navy);
+}
+
+/* Demo badge & review card footer fix */
+.demo-badge {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  background: #fff3e0;
+  color: #9a3412;
+  border: 1px solid #fed7aa;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.review-card footer {
+  margin-top: 14px;
+  padding: 0;
+  background: transparent;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/*Pricing quote link */
+.pricing-cta {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pricing-cta:hover {
+  text-decoration: underline;
+}
+
+/* Quote form & contact layout */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.quote-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e3eaf1;
+  border-radius: 12px;
+}
+
+.quote-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.quote-form input,
+.quote-form select,
+.quote-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--navy);
+  background: #ffffff;
+}
+
+.quote-form input:focus,
+.quote-form select:focus,
+.quote-form textarea:focus {
+  outline: 2px solid var(--blue);
+  border-color: var(--blue);
+}
+
+.quote-form .button {
+  margin-top: 4px;
+  width: 100%;
+}
+
+.direct-contact {
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e3eaf1;
+  border-radius: 12px;
+}
+
+.direct-contact h3 {
+  margin: 0 0 12px;
+  color: var(--blue);
+}
+
+.direct-contact p {
+  margin-bottom: 10px;
+}
+
+.direct-contact a {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+@media (min-width: 700px) {
+  .contact-grid {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+  }
+}
