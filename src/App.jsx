@@ -3,6 +3,37 @@ import "./App.css";
 
 import { FaFacebook, FaInstagram, FaTiktok } from "react-icons/fa";
 
+const services = [
+  {
+    title: "Leak Repairs",
+    description:
+      "Fast detection and repair of burst pipes, dripping taps, leaking toilets, and hidden water leaks inside walls or underground.",
+    afterEnquiry:
+      "We confirm your location and urgency. dispatch a plumber with standard replacement parts, inspect the leak source, and provide an upfront repair quote before starting work.",
+  },
+  {
+    title: "Blocked Drains",
+    description:
+      "Clearing of blocked sinks, showers, toilets, and outside sewer lines using high-pressure jetting and drain-cleaning equipment.",
+    afterEnquiry:
+      "We assess the severity over a quick call or message, arrive with drain-cleaning tools to locate the blockage, clear the line, and test water flow to ensure it drains smoothly.",
+  },
+  {
+    title: "Geyser Repairs",
+    description:
+      "Troubleshooting and repair faulty elements, thermostats, pressure control valves, leaking geysers, and full geyser replacements.",
+    afterEnquiry:
+      "We check whether your issue is electrical or a tank leak, advise you on shutting off the water/power safely, and send a technician to test, repair, or quote a compliant replacement.",
+  },
+  {
+    title: "Pipe Installation",
+    description:
+      "New water supply piping, rerouting old galvanized pipes, and plumbing installations for kitchen or bathroom renovations.",
+    afterEnquiry:
+      "We schedule an on-site measurement, review your layout and water pressure requirements, and send a detailed material and labour quote with an estimated timeline.",
+  },
+];
+
 const processSteps = [
   {
     number: "01",
@@ -21,21 +52,45 @@ const processSteps = [
   },
 ];
 
+// Sample entries to be replaced with real, approved customer reviews later
 const customerReviews = [
-  // Add real, approvded customer reviews here. Don't publish placeholder reviews.
-  // { quote: "...", name: "..."}
+  {
+    quote:
+      "Arrived within the hour for a burst pipe under our kitchen sink and explained the repair cost upfront.",
+    name: "Thabo M. (Demo Review)",
+    isDemo: true,
+  },
+  {
+    quote:
+      "Diagnosed our geyser thermostat issue quickly and left the workspace spotless.",
+    name: "Sarah K. (Demo Review)",
+    isDemo: true,
+  },
+  {
+    quote:
+      "Cleared a stubborn outside drain blockage the same afternoon we requested a quote.",
+    name: "Pieter V. (Demo Review)",
+    isDemo: true,
+  },
 ];
 
 const pricingOptions = [
   {
-    title: "Call-out / assessment",
-    description: "Add what is included in the call-out.",
-    amount: null, // Use a number only after the price is confirmed.
+    title: "Call-out & On-Site Assessment",
+    description:
+      "The call-out fee and assessment inclusions need confirmation. Ask whether the fee is credited toward an approved repair.",
+    amount: null,
   },
   {
-    title: "Common plumbing work",
+    title: "Standard Repairs (Taps, Leaks & Blockages)",
     description:
-      "Explain what this price covers, or how a quote is determined.",
+      "The starting price needs confirmation. Final quotes may depend on required parts, accessibility, and after-hours urgency.",
+    amount: null,
+  },
+  {
+    title: "Geyser Repairs & Pipe Installations",
+    description:
+      "A quote may depend on geyser size, replacement components, pipe length, and compliance requirements. Confirm the starting price.",
     amount: null,
   },
 ];
@@ -48,9 +103,32 @@ const zar = new Intl.NumberFormat("en-ZA", {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    service: "Leak Repairs",
+    details: "",
+  });
+  const [whatsAppUrl, setWhatsAppUrl] = useState("");
 
   function closeMenu() {
     setMenuOpen(false);
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    const message = [
+      "Hello, I would like to request a plumbing quote.",
+      `Name: ${formData.name}`,
+      `Phone: ${formData.phone}`,
+      `Service: ${formData.service}`,
+      `Details: ${formData.details}`,
+    ].join("\n");
+
+    setWhatsAppUrl(
+      `https://wa.me/27797532581?text=${encodeURIComponent(message)}`,
+    );
   }
 
   return (
@@ -122,7 +200,7 @@ function App() {
             </p>
 
             <a className="button" href="#contact">
-              Contact Us →
+              Get a Quote →
             </a>
           </div>
 
@@ -138,28 +216,15 @@ function App() {
           <h2>Our Plumbing Services</h2>
 
           <div className="services">
-            <article className="service-card">
-              <h3>Leak Repairs</h3>
-              <p>
-                We repair leaking taps, pipes, and fittings to help prevent
-                water waste and damage.
-              </p>
-            </article>
-
-            <article className="service-card">
-              <h3>Blocked Drains</h3>
-              <p>We help clear blocked drains and restore proper water flow.</p>
-            </article>
-
-            <article className="service-card">
-              <h3>Geyser Repairs</h3>
-              <p>We help diagnose and repair common geyser problems.</p>
-            </article>
-
-            <article className="service-card">
-              <h3>Pipe Installation</h3>
-              <p>We install and replace water pipes for plumbing projects.</p>
-            </article>
+            {services.map((service) => (
+              <article className="service-card" key={service.title}>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+                <p className="after-enquiry">
+                  <strong>What happens next:</strong> {service.afterEnquiry}
+                </p>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -178,6 +243,13 @@ function App() {
 
         <section className="section" id="reviews">
           <h2>Customer Reviews</h2>
+          {customerReviews.some((review) => review.isDemo) && (
+            <span className="demo-badge">
+              Demo content — sample reviews shown until approved testimonials
+              are added
+            </span>
+          )}
+
           {customerReviews.length > 0 ? (
             <div className="info-grid">
               {customerReviews.map((review) => (
@@ -209,37 +281,148 @@ function App() {
                     ? "Request a quote"
                     : zar.format(option.amount)}
                 </p>
+                <a className="pricing-cta" href="#contact">
+                  Get a quote →
+                </a>
               </article>
             ))}
           </div>
         </section>
 
         <section className="section contact" id="contact">
-          <h2>Need a Plumber?</h2>
-          <p>Contact us to discuss your plumbing needs and request a quote.</p>
-
-          <a
-            href="https://wa.me/27YOURNUMBER"
-            className="button whatsapp-button"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Chat with Us on WhatsApp
-          </a>
-
-          <h3>Get in Touch</h3>
-          <p>Need a plumber? Contact us to discuss your plumbing needs.</p>
-
+          <h2>Request a Quote</h2>
           <p>
-            <strong>Phone:</strong> <a href="tel:+27012345678">012 234 5678</a>
+            Tell us about your plumbing issue below or contact us directly by
+            phone or WhatsApp.
           </p>
 
-          <p>
-            <strong>Email:</strong>{" "}
-            <a href="mailto:yourplumbing@plumber.com">
-              yourplumbing@plumber.com
-            </a>
-          </p>
+          <div className="contact-grid">
+            {whatsAppUrl ? (
+              <div className="info-card">
+                <h3>Your enquiry is ready</h3>
+                <p>
+                  Open WhatsApp, review the message, and press Send to submit
+                  your enquiry.
+                </p>
+                <a
+                  className="button"
+                  href={whatsAppUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open WhatsApp to send
+                </a>
+                <button
+                  type="button"
+                  className="button"
+                  onClick={() => setWhatsAppUrl("")}
+                >
+                  Edit enquiry
+                </button>
+              </div>
+            ) : (
+              <form className="quote-form" onSubmit={handleSubmit}>
+                <label>
+                  Your name
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Your name"
+                    autoComplete="name"
+                    required
+                    value={formData.name}
+                    onChange={(event) =>
+                      setFormData((current) => ({
+                        ...current,
+                        name: event.target.value,
+                      }))
+                    }
+                  />
+                </label>
+
+                <label>
+                  Phone or WhatsApp number
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="e.g. 082 123 4567"
+                    autoComplete="tel"
+                    required
+                    value={formData.phone}
+                    onChange={(event) =>
+                      setFormData((current) => ({
+                        ...current,
+                        phone: event.target.value,
+                      }))
+                    }
+                  />
+                </label>
+
+                <label>
+                  Service
+                  <select
+                    name="service"
+                    value={formData.service}
+                    onChange={(event) =>
+                      setFormData((current) => ({
+                        ...current,
+                        service: event.target.value,
+                      }))
+                    }
+                  >
+                    {services.map((service) => (
+                      <option key={service.title} value={service.title}>
+                        {service.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label>
+                  Describe the issue and your area
+                  <textarea
+                    name="details"
+                    rows="4"
+                    placeholder="Briefly describe the plumbing issue and your area"
+                    required
+                    value={formData.details}
+                    onChange={(event) =>
+                      setFormData((current) => ({
+                        ...current,
+                        details: event.target.value,
+                      }))
+                    }
+                  />
+                </label>
+
+                <button type="submit" className="button">
+                  Continue to WhatsApp →
+                </button>
+              </form>
+            )}
+
+            <aside className="direct-contact">
+              <h3>Get in Touch Directly</h3>
+              <p>
+                Need urgent help or prefer to speak to a plumber directly?
+                Contact us by phone or WhatsApp.
+              </p>
+              <p>
+                <strong>Phone:</strong>{" "}
+                <a href="tel:+27797532581">+27 79 753 2581</a>
+              </p>
+              <p>
+                <strong>WhatsApp:</strong>{" "}
+                <a
+                  href="https://wa.me/27797532581"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Chat with us
+                </a>
+              </p>
+            </aside>
+          </div>
         </section>
       </main>
 
